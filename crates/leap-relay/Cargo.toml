@@ -1,0 +1,11 @@
+[package]
+name = "leap-relay"
+description = "RELAY: adaptive forwarding (Direct, Express, Pulse, Carry), PRoPHET contact prediction and baseline routers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+leap-sentinel.workspace = true

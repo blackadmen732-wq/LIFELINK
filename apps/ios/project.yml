@@ -1,0 +1,31 @@
+# Generate the Xcode project with XcodeGen:  brew install xcodegen && xcodegen
+# Build the Rust library first:  ../../scripts/build-ios.sh
+name: Lifelink
+options:
+  bundleIdPrefix: app.lifelink
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Lifelink:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lifelink
+        excludes: ["Generated/*.h", "Generated/*.modulemap"]
+    dependencies:
+      - framework: LeapFFI.xcframework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lifelink.ios
+        SWIFT_VERSION: "5.9"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Lifelink/Info.plist
+      properties:
+        CFBundleDisplayName: LIFELINK
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: LIFELINK talks to phones near you to pass messages without signal.
+        NSBluetoothAlwaysUsageDescription: LIFELINK uses Bluetooth to reach phones near you without signal.
+        NSBonjourServices: ["_lifelink-leap._tcp", "_lifelink-leap._udp"]
+        UIBackgroundModes: [bluetooth-central, bluetooth-peripheral]

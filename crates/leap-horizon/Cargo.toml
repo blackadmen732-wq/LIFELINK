@@ -1,0 +1,11 @@
+[package]
+name = "leap-horizon"
+description = "HORIZON: coverage extension (density model, internet gateways, rendezvous mailboxes, route racing, anchors)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+blake3.workspace = true

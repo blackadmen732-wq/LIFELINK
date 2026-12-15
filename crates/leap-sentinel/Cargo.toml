@@ -1,0 +1,10 @@
+[package]
+name = "leap-sentinel"
+description = "SENTINEL: congestion levels, crowd mode, rate limiting and resource protection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true

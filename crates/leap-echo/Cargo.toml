@@ -1,0 +1,12 @@
+[package]
+name = "leap-echo"
+description = "ECHO: unforgeable delivery acknowledgments and message status"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+blake3.workspace = true
+rand.workspace = true

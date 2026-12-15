@@ -1,0 +1,21 @@
+[package]
+name = "leap-ffi"
+description = "UniFFI bridge: exposes the LEAP node to the Android (Kotlin) and iOS (Swift) apps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+
+[dependencies]
+leap-core.workspace = true
+leap-identity.workspace = true
+leap-node.workspace = true
+hex.workspace = true
+uniffi = { workspace = true, features = ["cli"] }

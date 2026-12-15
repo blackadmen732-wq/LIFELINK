@@ -1,0 +1,16 @@
+[package]
+name = "leap-identity"
+description = "IDENTITY: decentralized LIFELINK accounts, contact cards and safety numbers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+ed25519-dalek.workspace = true
+x25519-dalek.workspace = true
+rand.workspace = true
+blake3.workspace = true
+hex.workspace = true
+zeroize.workspace = true

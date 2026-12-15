@@ -1,0 +1,10 @@
+[package]
+name = "leap-transport"
+description = "Connectivity abstraction over BLE, Bluetooth, Wi-Fi Direct/Aware, local Wi-Fi and internet links"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true

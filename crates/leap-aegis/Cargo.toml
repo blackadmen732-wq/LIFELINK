@@ -1,0 +1,18 @@
+[package]
+name = "leap-aegis"
+description = "AEGIS: end-to-end encryption, sender authentication, replay protection and at-rest encryption"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+leap-identity.workspace = true
+x25519-dalek.workspace = true
+chacha20poly1305.workspace = true
+hkdf.workspace = true
+sha2.workspace = true
+rand.workspace = true
+prost.workspace = true
+zeroize.workspace = true

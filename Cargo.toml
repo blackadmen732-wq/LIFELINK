@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = ["crates/leap-core", "crates/leap-identity", "crates/leap-aegis", "crates/leap-transport", "crates/leap-beacon", "crates/leap-velocity", "crates/leap-sentinel", "crates/leap-echo", "crates/leap-relay", "crates/leap-vault", "crates/leap-media", "crates/leap-vector", "crates/leap-find", "crates/leap-node", "crates/leap-horizon", "crates/leap-simulator", "crates/leap-ffi"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+publish = false
+rust-version = "1.80"
+
+[workspace.dependencies]
+leap-core = { path = "crates/leap-core" }
+leap-identity = { path = "crates/leap-identity" }
+leap-aegis = { path = "crates/leap-aegis" }
+leap-transport = { path = "crates/leap-transport" }
+leap-beacon = { path = "crates/leap-beacon" }
+leap-velocity = { path = "crates/leap-velocity" }
+leap-relay = { path = "crates/leap-relay" }
+leap-vault = { path = "crates/leap-vault" }
+leap-echo = { path = "crates/leap-echo" }
+leap-sentinel = { path = "crates/leap-sentinel" }
+leap-media = { path = "crates/leap-media" }
+leap-vector = { path = "crates/leap-vector" }
+leap-find = { path = "crates/leap-find" }
+leap-node = { path = "crates/leap-node" }
+leap-horizon = { path = "crates/leap-horizon" }
+
+prost = "0.13"
+thiserror = "1"
+rand = "0.8"
+rand_chacha = "0.3"
+blake3 = "1.5"
+hex = "0.4"
+ed25519-dalek = { version = "2.1", features = ["rand_core", "zeroize"] }
+x25519-dalek = { version = "2.0", features = ["static_secrets", "zeroize"] }
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+zeroize = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uniffi = "0.28"
+reed-solomon-erasure = "6.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"

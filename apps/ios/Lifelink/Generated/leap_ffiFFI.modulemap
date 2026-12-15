@@ -1,0 +1,4 @@
+module leap_ffiFFI {
+    header "leap_ffiFFI.h"
+    export *
+}

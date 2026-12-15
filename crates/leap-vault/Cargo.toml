@@ -1,0 +1,13 @@
+[package]
+name = "leap-vault"
+description = "VAULT: bounded store-and-forward buffer with priority-aware eviction and encrypted persistence"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+leap-aegis.workspace = true
+leap-relay.workspace = true
+prost.workspace = true

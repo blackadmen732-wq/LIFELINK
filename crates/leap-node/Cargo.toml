@@ -1,0 +1,28 @@
+[package]
+name = "leap-node"
+description = "A complete LEAP node: the engine the LIFELINK apps embed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+leap-identity.workspace = true
+leap-aegis.workspace = true
+leap-transport.workspace = true
+leap-beacon.workspace = true
+leap-relay.workspace = true
+leap-vault.workspace = true
+leap-echo.workspace = true
+leap-sentinel.workspace = true
+leap-media.workspace = true
+prost.workspace = true
+leap-velocity.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+hex.workspace = true
+
+[[bin]]
+name = "unbroken-image"
+path = "src/bin/unbroken-image.rs"

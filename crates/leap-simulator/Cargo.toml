@@ -1,0 +1,20 @@
+[package]
+name = "leap-simulator"
+description = "Crowd-scale simulator comparing LEAP with flooding, Spray and Wait and PRoPHET"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+leap-relay.workspace = true
+leap-sentinel.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[[bin]]
+name = "leap-sim"
+path = "src/bin/leap-sim.rs"

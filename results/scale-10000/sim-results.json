@@ -1,0 +1,452 @@
+[
+  {
+    "results": [
+      {
+        "buffer_drops": [
+          2024192.0,
+          0.0
+        ],
+        "bytes_per_delivered": [
+          17682599.654379707,
+          0.0
+        ],
+        "duplicates_displayed": 0,
+        "live_path_texts_under_1s": [
+          0.03138373751783167,
+          0.0
+        ],
+        "low_battery_relay_bytes": [
+          3607124992.0,
+          0.0
+        ],
+        "photo_complete_ratio": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_median_s": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_ratio": [
+          0.0,
+          0.0
+        ],
+        "policy": "Flooding (epidemic)",
+        "runs": [
+          {
+            "buffer_drops": 2024192,
+            "bytes_per_delivered": 17682599.654379707,
+            "control_bytes": 18779832400,
+            "data_bytes": 25833366528,
+            "data_transmissions": 25227897,
+            "duplicates_displayed": 0,
+            "live_path_texts_under_1s": 0.03138373751783167,
+            "low_battery_relay_bytes": 3607124992,
+            "photo_complete_ratio": 0.0,
+            "photo_preview_median_s": 0.0,
+            "photo_preview_ratio": 0.0,
+            "photos": 0,
+            "policy": "Flooding (epidemic)",
+            "redundant_arrivals_at_recipient": 0,
+            "runtime_ms": 408502,
+            "seed": 1,
+            "text_delivery_ratio": 0.5119724025974026,
+            "text_latency_median_s": 205.91747354955447,
+            "text_latency_p95_s": 294.458794391728,
+            "text_live_path_share": 0.1422483766233766,
+            "text_under_1s_share": 0.008719778042013475,
+            "texts": 4928,
+            "transmissions_per_delivered": 9999.166468489893
+          }
+        ],
+        "scenario": "scale-10000",
+        "seeds": 1,
+        "text_delivery_ratio": [
+          0.5119724025974026,
+          0.0
+        ],
+        "text_latency_median_s": [
+          205.91747354955447,
+          0.0
+        ],
+        "text_latency_p95_s": [
+          294.458794391728,
+          0.0
+        ],
+        "text_live_path_share": [
+          0.1422483766233766,
+          0.0
+        ],
+        "text_under_1s_share": [
+          0.008719778042013475,
+          0.0
+        ],
+        "transmissions_per_delivered": [
+          9999.166468489893,
+          0.0
+        ]
+      },
+      {
+        "buffer_drops": [
+          0.0,
+          0.0
+        ],
+        "bytes_per_delivered": [
+          374715.7808219178,
+          0.0
+        ],
+        "duplicates_displayed": 0,
+        "live_path_texts_under_1s": [
+          0.02710413694721826,
+          0.0
+        ],
+        "low_battery_relay_bytes": [
+          4860928.0,
+          0.0
+        ],
+        "photo_complete_ratio": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_median_s": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_ratio": [
+          0.0,
+          0.0
+        ],
+        "policy": "Spray and Wait (L=8)",
+        "runs": [
+          {
+            "buffer_drops": 0,
+            "bytes_per_delivered": 374715.7808219178,
+            "control_bytes": 74023472,
+            "data_bytes": 35393536,
+            "data_transmissions": 34564,
+            "duplicates_displayed": 0,
+            "live_path_texts_under_1s": 0.02710413694721826,
+            "low_battery_relay_bytes": 4860928,
+            "photo_complete_ratio": 0.0,
+            "photo_preview_median_s": 0.0,
+            "photo_preview_ratio": 0.0,
+            "photos": 0,
+            "policy": "Spray and Wait (L=8)",
+            "redundant_arrivals_at_recipient": 0,
+            "runtime_ms": 65870,
+            "seed": 1,
+            "text_delivery_ratio": 0.05925324675324675,
+            "text_latency_median_s": 154.95372594138826,
+            "text_latency_p95_s": 291.195069907659,
+            "text_live_path_share": 0.1422483766233766,
+            "text_under_1s_share": 0.06506849315068493,
+            "texts": 4928,
+            "transmissions_per_delivered": 118.36986301369863
+          }
+        ],
+        "scenario": "scale-10000",
+        "seeds": 1,
+        "text_delivery_ratio": [
+          0.05925324675324675,
+          0.0
+        ],
+        "text_latency_median_s": [
+          154.95372594138826,
+          0.0
+        ],
+        "text_latency_p95_s": [
+          291.195069907659,
+          0.0
+        ],
+        "text_live_path_share": [
+          0.1422483766233766,
+          0.0
+        ],
+        "text_under_1s_share": [
+          0.06506849315068493,
+          0.0
+        ],
+        "transmissions_per_delivered": [
+          118.36986301369863,
+          0.0
+        ]
+      },
+      {
+        "buffer_drops": [
+          0.0,
+          0.0
+        ],
+        "bytes_per_delivered": [
+          6770744.93081761,
+          0.0
+        ],
+        "duplicates_displayed": 0,
+        "live_path_texts_under_1s": [
+          0.05135520684736091,
+          0.0
+        ],
+        "low_battery_relay_bytes": [
+          2230272.0,
+          0.0
+        ],
+        "photo_complete_ratio": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_median_s": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_ratio": [
+          0.0,
+          0.0
+        ],
+        "policy": "PRoPHET",
+        "runs": [
+          {
+            "buffer_drops": 0,
+            "bytes_per_delivered": 6770744.93081761,
+            "control_bytes": 1060127580,
+            "data_bytes": 16420864,
+            "data_transmissions": 16036,
+            "duplicates_displayed": 0,
+            "live_path_texts_under_1s": 0.05135520684736091,
+            "low_battery_relay_bytes": 2230272,
+            "photo_complete_ratio": 0.0,
+            "photo_preview_median_s": 0.0,
+            "photo_preview_ratio": 0.0,
+            "photos": 0,
+            "policy": "PRoPHET",
+            "redundant_arrivals_at_recipient": 0,
+            "runtime_ms": 87306,
+            "seed": 1,
+            "text_delivery_ratio": 0.03226461038961039,
+            "text_latency_median_s": 101.15578009375702,
+            "text_latency_p95_s": 285.31984892330377,
+            "text_live_path_share": 0.1422483766233766,
+            "text_under_1s_share": 0.22641509433962265,
+            "texts": 4928,
+            "transmissions_per_delivered": 100.85534591194968
+          }
+        ],
+        "scenario": "scale-10000",
+        "seeds": 1,
+        "text_delivery_ratio": [
+          0.03226461038961039,
+          0.0
+        ],
+        "text_latency_median_s": [
+          101.15578009375702,
+          0.0
+        ],
+        "text_latency_p95_s": [
+          285.31984892330377,
+          0.0
+        ],
+        "text_live_path_share": [
+          0.1422483766233766,
+          0.0
+        ],
+        "text_under_1s_share": [
+          0.22641509433962265,
+          0.0
+        ],
+        "transmissions_per_delivered": [
+          100.85534591194968,
+          0.0
+        ]
+      },
+      {
+        "buffer_drops": [
+          0.0,
+          0.0
+        ],
+        "bytes_per_delivered": [
+          8180146.5322793145,
+          0.0
+        ],
+        "duplicates_displayed": 0,
+        "live_path_texts_under_1s": [
+          0.5292439372325249,
+          0.0
+        ],
+        "low_battery_relay_bytes": [
+          2983936.0,
+          0.0
+        ],
+        "photo_complete_ratio": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_median_s": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_ratio": [
+          0.0,
+          0.0
+        ],
+        "policy": "LEAP heuristic",
+        "runs": [
+          {
+            "buffer_drops": 0,
+            "bytes_per_delivered": 8180146.5322793145,
+            "control_bytes": 12342348964,
+            "data_bytes": 75113472,
+            "data_transmissions": 73353,
+            "duplicates_displayed": 0,
+            "live_path_texts_under_1s": 0.5292439372325249,
+            "low_battery_relay_bytes": 2983936,
+            "photo_complete_ratio": 0.0,
+            "photo_preview_median_s": 0.0,
+            "photo_preview_ratio": 0.0,
+            "photos": 0,
+            "policy": "LEAP heuristic",
+            "redundant_arrivals_at_recipient": 0,
+            "runtime_ms": 336532,
+            "seed": 1,
+            "text_delivery_ratio": 0.3080357142857143,
+            "text_latency_median_s": 16.29449358586328,
+            "text_latency_p95_s": 270.91584022643997,
+            "text_live_path_share": 0.1422483766233766,
+            "text_under_1s_share": 0.24440052700922266,
+            "texts": 4928,
+            "transmissions_per_delivered": 48.32213438735178
+          }
+        ],
+        "scenario": "scale-10000",
+        "seeds": 1,
+        "text_delivery_ratio": [
+          0.3080357142857143,
+          0.0
+        ],
+        "text_latency_median_s": [
+          16.29449358586328,
+          0.0
+        ],
+        "text_latency_p95_s": [
+          270.91584022643997,
+          0.0
+        ],
+        "text_live_path_share": [
+          0.1422483766233766,
+          0.0
+        ],
+        "text_under_1s_share": [
+          0.24440052700922266,
+          0.0
+        ],
+        "transmissions_per_delivered": [
+          48.32213438735178,
+          0.0
+        ]
+      },
+      {
+        "buffer_drops": [
+          0.0,
+          0.0
+        ],
+        "bytes_per_delivered": [
+          8178953.025032938,
+          0.0
+        ],
+        "duplicates_displayed": 0,
+        "live_path_texts_under_1s": [
+          0.5320970042796006,
+          0.0
+        ],
+        "low_battery_relay_bytes": [
+          2974720.0,
+          0.0
+        ],
+        "photo_complete_ratio": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_median_s": [
+          0.0,
+          0.0
+        ],
+        "photo_preview_ratio": [
+          0.0,
+          0.0
+        ],
+        "policy": "LEAP cost model J(a)",
+        "runs": [
+          {
+            "buffer_drops": 0,
+            "bytes_per_delivered": 8178953.025032938,
+            "control_bytes": 12339441540,
+            "data_bytes": 76209152,
+            "data_transmissions": 74423,
+            "duplicates_displayed": 0,
+            "live_path_texts_under_1s": 0.5320970042796006,
+            "low_battery_relay_bytes": 2974720,
+            "photo_complete_ratio": 0.0,
+            "photo_preview_median_s": 0.0,
+            "photo_preview_ratio": 0.0,
+            "photos": 0,
+            "policy": "LEAP cost model J(a)",
+            "redundant_arrivals_at_recipient": 0,
+            "runtime_ms": 340064,
+            "seed": 1,
+            "text_delivery_ratio": 0.3080357142857143,
+            "text_latency_median_s": 16.29449358586328,
+            "text_latency_p95_s": 266.8365664219666,
+            "text_live_path_share": 0.1422483766233766,
+            "text_under_1s_share": 0.24571805006587616,
+            "texts": 4928,
+            "transmissions_per_delivered": 49.0270092226614
+          }
+        ],
+        "scenario": "scale-10000",
+        "seeds": 1,
+        "text_delivery_ratio": [
+          0.3080357142857143,
+          0.0
+        ],
+        "text_latency_median_s": [
+          16.29449358586328,
+          0.0
+        ],
+        "text_latency_p95_s": [
+          266.8365664219666,
+          0.0
+        ],
+        "text_live_path_share": [
+          0.1422483766233766,
+          0.0
+        ],
+        "text_under_1s_share": [
+          0.24571805006587616,
+          0.0
+        ],
+        "transmissions_per_delivered": [
+          49.0270092226614,
+          0.0
+        ]
+      }
+    ],
+    "scenario": {
+      "airtime_bytes_per_s": 31250,
+      "buffer_bytes": 1048576,
+      "duration_s": 600,
+      "gateway_share": 0.0,
+      "height_m": 2000.0,
+      "hop_ms": 50.0,
+      "hotspot_bias": 0.6,
+      "hotspots": 6,
+      "low_battery_share": 0.15,
+      "name": "scale-10000",
+      "nodes": 10000,
+      "photo_interval_s": 0.0,
+      "photo_ttl_s": 300.0,
+      "range_m": 20.0,
+      "rounds": 20,
+      "text_interval_s": 600.0,
+      "text_ttl_s": 300.0,
+      "traffic_stop_before_end_s": 300,
+      "width_m": 2000.0
+    }
+  }
+]

@@ -1,0 +1,11 @@
+[package]
+name = "leap-find"
+description = "FIND: consent-based friend finding that coordinates positioning layers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+leap-core.workspace = true
+leap-vector.workspace = true
