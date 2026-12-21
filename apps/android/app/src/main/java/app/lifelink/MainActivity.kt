@@ -28,8 +28,17 @@ class MainActivity : ComponentActivity() {
         }
     }.toTypedArray()
 
-    private val ask = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
-        if (granted.values.all { it }) startForegroundService(Intent(this, MeshService::class.java))
+    private val ask =
+    registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+
+        val requiredGranted = granted
+            .filterKeys { it != Manifest.permission.POST_NOTIFICATIONS }
+            .values
+            .all { it }
+
+        if (requiredGranted) {
+            startForegroundService(Intent(this, MeshService::class.java))
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,3 +47,4 @@ class MainActivity : ComponentActivity() {
         setContent { LifelinkTheme { ChatScreen() } }
     }
 }
+
