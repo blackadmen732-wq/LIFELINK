@@ -663,93 +663,6 @@ internal interface UniffiForeignFutureCompleteVoid : com.sun.jna.Callback {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // A JNA Library to expose the extern-C FFI definitions.
 // This is an implementation detail which will be called internally by the public API.
 
@@ -793,6 +706,8 @@ internal interface UniffiLib : Library {
     ): RustBuffer.ByValue
     fun uniffi_leap_ffi_fn_method_lifelinkengine_identity_secret(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    fun uniffi_leap_ffi_fn_method_lifelinkengine_media_bytes(`ptr`: Pointer,`mediaId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     fun uniffi_leap_ffi_fn_method_lifelinkengine_message_state(`ptr`: Pointer,`messageIdHex`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     fun uniffi_leap_ffi_fn_method_lifelinkengine_node_id(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
@@ -804,6 +719,8 @@ internal interface UniffiLib : Library {
     fun uniffi_leap_ffi_fn_method_lifelinkengine_on_neighbor_lost(`ptr`: Pointer,`peer`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     fun uniffi_leap_ffi_fn_method_lifelinkengine_send_location(`ptr`: Pointer,`to`: RustBuffer.ByValue,`lat`: Double,`lon`: Double,`accuracyM`: Double,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    fun uniffi_leap_ffi_fn_method_lifelinkengine_send_media(`ptr`: Pointer,`to`: RustBuffer.ByValue,`mime`: RustBuffer.ByValue,`data`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     fun uniffi_leap_ffi_fn_method_lifelinkengine_send_text(`ptr`: Pointer,`to`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -937,6 +854,8 @@ internal interface UniffiLib : Library {
     ): Short
     fun uniffi_leap_ffi_checksum_method_lifelinkengine_identity_secret(
     ): Short
+    fun uniffi_leap_ffi_checksum_method_lifelinkengine_media_bytes(
+    ): Short
     fun uniffi_leap_ffi_checksum_method_lifelinkengine_message_state(
     ): Short
     fun uniffi_leap_ffi_checksum_method_lifelinkengine_node_id(
@@ -948,6 +867,8 @@ internal interface UniffiLib : Library {
     fun uniffi_leap_ffi_checksum_method_lifelinkengine_on_neighbor_lost(
     ): Short
     fun uniffi_leap_ffi_checksum_method_lifelinkengine_send_location(
+    ): Short
+    fun uniffi_leap_ffi_checksum_method_lifelinkengine_send_media(
     ): Short
     fun uniffi_leap_ffi_checksum_method_lifelinkengine_send_text(
     ): Short
@@ -998,6 +919,9 @@ private fun uniffiCheckApiChecksums(lib: UniffiLib) {
     if (lib.uniffi_leap_ffi_checksum_method_lifelinkengine_identity_secret() != 7659.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if (lib.uniffi_leap_ffi_checksum_method_lifelinkengine_media_bytes() != 2153.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if (lib.uniffi_leap_ffi_checksum_method_lifelinkengine_message_state() != 52358.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1014,6 +938,9 @@ private fun uniffiCheckApiChecksums(lib: UniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_leap_ffi_checksum_method_lifelinkengine_send_location() != 63107.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_leap_ffi_checksum_method_lifelinkengine_send_media() != 54627.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_leap_ffi_checksum_method_lifelinkengine_send_text() != 2983.toShort()) {
@@ -1438,6 +1365,11 @@ public interface LifelinkEngineInterface {
     
     fun `identitySecret`(): kotlin.ByteArray
     
+    /**
+     * Retrieve a fully assembled original-quality attachment.
+     */
+    fun `mediaBytes`(`mediaId`: kotlin.String): kotlin.ByteArray?
+    
     fun `messageState`(`messageIdHex`: kotlin.String): MessageState
     
     fun `nodeId`(): kotlin.String
@@ -1455,6 +1387,11 @@ public interface LifelinkEngineInterface {
     fun `onNeighborLost`(`peer`: kotlin.String)
     
     fun `sendLocation`(`to`: kotlin.String, `lat`: kotlin.Double, `lon`: kotlin.Double, `accuracyM`: kotlin.Double): kotlin.String
+    
+    /**
+     * Send an attachment using the original-quality media tier.
+     */
+    fun `sendMedia`(`to`: kotlin.String, `mime`: kotlin.String, `data`: kotlin.ByteArray): List<kotlin.String>
     
     fun `sendText`(`to`: kotlin.String, `text`: kotlin.String): kotlin.String
     
@@ -1662,6 +1599,22 @@ open class LifelinkEngine: Disposable, AutoCloseable, LifelinkEngineInterface {
     
 
     
+    /**
+     * Retrieve a fully assembled original-quality attachment.
+     */
+    @Throws(FfiException::class)override fun `mediaBytes`(`mediaId`: kotlin.String): kotlin.ByteArray? {
+            return FfiConverterOptionalByteArray.lift(
+    callWithPointer {
+    uniffiRustCallWithError(FfiException) { _status ->
+    UniffiLib.INSTANCE.uniffi_leap_ffi_fn_method_lifelinkengine_media_bytes(
+        it, FfiConverterString.lower(`mediaId`),_status)
+}
+    }
+    )
+    }
+    
+
+    
     @Throws(FfiException::class)override fun `messageState`(`messageIdHex`: kotlin.String): MessageState {
             return FfiConverterTypeMessageState.lift(
     callWithPointer {
@@ -1736,6 +1689,22 @@ open class LifelinkEngine: Disposable, AutoCloseable, LifelinkEngineInterface {
     uniffiRustCallWithError(FfiException) { _status ->
     UniffiLib.INSTANCE.uniffi_leap_ffi_fn_method_lifelinkengine_send_location(
         it, FfiConverterString.lower(`to`),FfiConverterDouble.lower(`lat`),FfiConverterDouble.lower(`lon`),FfiConverterDouble.lower(`accuracyM`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Send an attachment using the original-quality media tier.
+     */
+    @Throws(FfiException::class)override fun `sendMedia`(`to`: kotlin.String, `mime`: kotlin.String, `data`: kotlin.ByteArray): List<kotlin.String> {
+            return FfiConverterSequenceString.lift(
+    callWithPointer {
+    uniffiRustCallWithError(FfiException) { _status ->
+    UniffiLib.INSTANCE.uniffi_leap_ffi_fn_method_lifelinkengine_send_media(
+        it, FfiConverterString.lower(`to`),FfiConverterString.lower(`mime`),FfiConverterByteArray.lower(`data`),_status)
 }
     }
     )
@@ -1856,6 +1825,14 @@ sealed class EngineEvent {
         companion object
     }
     
+    data class MediaReceived(
+        val `from`: kotlin.String, 
+        val `messageId`: kotlin.String, 
+        val `mediaId`: kotlin.String, 
+        val `mime`: kotlin.String) : EngineEvent() {
+        companion object
+    }
+    
     data class MediaProgress(
         val `from`: kotlin.String, 
         val `mediaId`: kotlin.String, 
@@ -1903,18 +1880,24 @@ public object FfiConverterTypeEngineEvent : FfiConverterRustBuffer<EngineEvent>{
                 FfiConverterDouble.read(buf),
                 FfiConverterDouble.read(buf),
                 )
-            3 -> EngineEvent.MediaProgress(
+            3 -> EngineEvent.MediaReceived(
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                FfiConverterString.read(buf),
+                )
+            4 -> EngineEvent.MediaProgress(
                 FfiConverterString.read(buf),
                 FfiConverterString.read(buf),
                 FfiConverterDouble.read(buf),
                 )
-            4 -> EngineEvent.Delivered(
+            5 -> EngineEvent.Delivered(
                 FfiConverterString.read(buf),
                 )
-            5 -> EngineEvent.Expired(
+            6 -> EngineEvent.Expired(
                 FfiConverterString.read(buf),
                 )
-            6 -> EngineEvent.Dropped(
+            7 -> EngineEvent.Dropped(
                 FfiConverterString.read(buf),
                 FfiConverterString.read(buf),
                 )
@@ -1942,6 +1925,16 @@ public object FfiConverterTypeEngineEvent : FfiConverterRustBuffer<EngineEvent>{
                 + FfiConverterDouble.allocationSize(value.`lat`)
                 + FfiConverterDouble.allocationSize(value.`lon`)
                 + FfiConverterDouble.allocationSize(value.`accuracyM`)
+            )
+        }
+        is EngineEvent.MediaReceived -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`from`)
+                + FfiConverterString.allocationSize(value.`messageId`)
+                + FfiConverterString.allocationSize(value.`mediaId`)
+                + FfiConverterString.allocationSize(value.`mime`)
             )
         }
         is EngineEvent.MediaProgress -> {
@@ -1996,25 +1989,33 @@ public object FfiConverterTypeEngineEvent : FfiConverterRustBuffer<EngineEvent>{
                 FfiConverterDouble.write(value.`accuracyM`, buf)
                 Unit
             }
-            is EngineEvent.MediaProgress -> {
+            is EngineEvent.MediaReceived -> {
                 buf.putInt(3)
+                FfiConverterString.write(value.`from`, buf)
+                FfiConverterString.write(value.`messageId`, buf)
+                FfiConverterString.write(value.`mediaId`, buf)
+                FfiConverterString.write(value.`mime`, buf)
+                Unit
+            }
+            is EngineEvent.MediaProgress -> {
+                buf.putInt(4)
                 FfiConverterString.write(value.`from`, buf)
                 FfiConverterString.write(value.`mediaId`, buf)
                 FfiConverterDouble.write(value.`originalProgress`, buf)
                 Unit
             }
             is EngineEvent.Delivered -> {
-                buf.putInt(4)
-                FfiConverterString.write(value.`messageId`, buf)
-                Unit
-            }
-            is EngineEvent.Expired -> {
                 buf.putInt(5)
                 FfiConverterString.write(value.`messageId`, buf)
                 Unit
             }
-            is EngineEvent.Dropped -> {
+            is EngineEvent.Expired -> {
                 buf.putInt(6)
+                FfiConverterString.write(value.`messageId`, buf)
+                Unit
+            }
+            is EngineEvent.Dropped -> {
+                buf.putInt(7)
                 FfiConverterString.write(value.`from`, buf)
                 FfiConverterString.write(value.`reason`, buf)
                 Unit
@@ -2033,10 +2034,10 @@ sealed class FfiException: kotlin.Exception() {
     
     class Invalid(
         
-        val `message`: kotlin.String
+        val `detail`: kotlin.String
         ) : FfiException() {
         override val message
-            get() = "message=${ `message` }"
+            get() = "detail=${ `detail` }"
     }
     
 
@@ -2067,7 +2068,7 @@ public object FfiConverterTypeFfiError : FfiConverterRustBuffer<FfiException> {
             is FfiException.Invalid -> (
                 // Add the size for the Int that specifies the variant plus the size needed for all fields
                 4UL
-                + FfiConverterString.allocationSize(value.`message`)
+                + FfiConverterString.allocationSize(value.`detail`)
             )
         }
     }
@@ -2076,7 +2077,7 @@ public object FfiConverterTypeFfiError : FfiConverterRustBuffer<FfiException> {
         when(value) {
             is FfiException.Invalid -> {
                 buf.putInt(1)
-                FfiConverterString.write(value.`message`, buf)
+                FfiConverterString.write(value.`detail`, buf)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
@@ -2227,6 +2228,66 @@ public object FfiConverterOptionalString: FfiConverterRustBuffer<kotlin.String?>
         } else {
             buf.put(1)
             FfiConverterString.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalByteArray: FfiConverterRustBuffer<kotlin.ByteArray?> {
+    override fun read(buf: ByteBuffer): kotlin.ByteArray? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterByteArray.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.ByteArray?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterByteArray.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.ByteArray?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterByteArray.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.String>> {
+    override fun read(buf: ByteBuffer): List<kotlin.String> {
+        val len = buf.getInt()
+        return List<kotlin.String>(len) {
+            FfiConverterString.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.String>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterString.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.String>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterString.write(it, buf)
         }
     }
 }
