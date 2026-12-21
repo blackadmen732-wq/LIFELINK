@@ -17,13 +17,13 @@ uniffi::setup_scaffolding!();
 
 #[derive(Debug, uniffi::Error)]
 pub enum FfiError {
-    Invalid { message: String },
+    Invalid { detail: String },
 }
 
 impl std::fmt::Display for FfiError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            FfiError::Invalid { message } => f.write_str(message),
+            FfiError::Invalid { detail } => f.write_str(detail),
         }
     }
 }
@@ -33,7 +33,7 @@ impl std::error::Error for FfiError {}
 impl From<leap_core::LeapError> for FfiError {
     fn from(e: leap_core::LeapError) -> Self {
         FfiError::Invalid {
-            message: e.to_string(),
+            detail: e.to_string(),
         }
     }
 }
@@ -166,7 +166,7 @@ impl LifelinkEngine {
             .as_slice()
             .try_into()
             .map_err(|_| FfiError::Invalid {
-                message: "identity secret must be 64 bytes".into(),
+                detail: "identity secret must be 64 bytes".into(),
             })?;
         Ok(Self::wrap(Identity::import_secret(&secret, &display_name)))
     }
